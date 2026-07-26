@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouledharan R — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FFFFFF;
+    --bg-panel: #FCFBF7;
+    --lime: #2E9E4C;
+    --coral: #E5484D;
+    --violet: #E8A400;
+    --paper: #1B1B1B;
+    --dim: #6B6B6B;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:var(--body);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--lime); color:#FFFFFF;}
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--violet); border-radius:10px;}
+
+  /* Background grid texture */
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size:40px 40px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 40%, transparent 80%);
+  }
+
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 6vw;
+    background:rgba(18,19,43,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(0,0,0,0.1);
+  }
+  .logo{font-family:var(--mono); font-weight:700; color:var(--lime); font-size:1.05rem; letter-spacing:-0.5px;}
+  .logo span{color:var(--dim);}
+  .navlinks{display:flex; gap:28px; list-style:none;}
+  .navlinks a{
+    color:var(--dim); text-decoration:none; font-family:var(--mono); font-size:0.85rem;
+    transition:color 0.25s;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--lime);}
+
+  section{position:relative; z-index:1; padding:120px 6vw 80px;}
+  .section-tag{
+    font-family:var(--mono); color:var(--coral); font-size:0.85rem; margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-tag::before{content:''; width:24px; height:1px; background:var(--coral);}
+
+  h1,h2,h3{font-family:var(--display); letter-spacing:-0.02em;}
+
+  /* HERO */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding-top:100px;
+  }
+  .hero-term{
+    font-family:var(--mono); font-size:0.95rem; color:var(--dim); margin-bottom:24px;
+  }
+  .hero-term .prompt{color:var(--lime);}
+  .hero-term .cursor{
+    display:inline-block; width:9px; height:1.1em; background:var(--lime);
+    animation:blink 1s step-end infinite; vertical-align:text-bottom; margin-left:2px;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.5rem);
+    font-weight:700; line-height:1.02; color:var(--paper);
+  }
+  .hero h1 .accent{color:var(--lime);}
+  .hero-role{
+    font-family:var(--mono); font-size:clamp(1rem,2vw,1.3rem); color:var(--violet);
+    margin-top:18px; min-height:1.6em;
+  }
+  .hero-desc{
+    max-width:640px; color:var(--dim); font-size:1.05rem; line-height:1.7; margin-top:22px;
+  }
+  .hero-cta{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:0.9rem; padding:14px 26px; border-radius:6px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.2s, box-shadow 0.2s;
+    cursor:pointer; border:none;
+  }
+  .btn-primary{background:var(--lime); color:#FFFFFF; font-weight:700;}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 10px 30px rgba(46,158,76,0.25);}
+  .btn-ghost{border:1px solid rgba(27,27,27,0.2); color:var(--paper); background:transparent;}
+  .btn-ghost:hover{border-color:var(--violet); color:var(--violet); transform:translateY(-3px);}
+
+  .hero-stats{display:flex; gap:0; margin-top:60px; flex-wrap:wrap; border-top:1px solid rgba(0,0,0,0.1); padding-top:28px;}
+  .stat{padding-right:48px; margin-right:48px; border-right:1px solid rgba(0,0,0,0.1);}
+  .stat:last-child{border-right:none;}
+  .stat b{font-family:var(--display); font-size:2rem; color:var(--paper); display:block;}
+  .stat span{font-family:var(--mono); font-size:0.78rem; color:var(--dim);}
+
+  /* PANELS/CARDS */
+  .panel{
+    background:var(--bg-panel); border:1px solid rgba(0,0,0,0.1);
+    border-radius:14px; padding:32px;
+  }
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:32px;}
+  .about-text{font-size:1.05rem; line-height:1.85; color:#DADCF2;}
+  .interest-list{list-style:none; margin-top:20px;}
+  .interest-list li{
+    font-family:var(--mono); font-size:0.92rem; color:var(--dim); padding:9px 0;
+    border-bottom:1px dashed rgba(0,0,0,0.12);
+    display:flex; justify-content:space-between;
+  }
+  .interest-list li b{color:var(--paper); font-weight:500;}
+  .interest-list li::after{content:'▹'; color:var(--lime);}
+
+  /* SKILLS */
+  .skills-wrap{display:grid; grid-template-columns:2fr 1fr; gap:24px;}
+  .skill-cat{margin-bottom:26px;}
+  .skill-cat h3{font-size:0.95rem; color:var(--coral); font-family:var(--mono); margin-bottom:14px; text-transform:uppercase; letter-spacing:0.05em;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .tag{
+    font-family:var(--mono); font-size:0.85rem; padding:8px 16px; border-radius:20px;
+    border:1px solid rgba(46,158,76,0.35); color:var(--lime); background:rgba(46,158,76,0.07);
+    transition:all 0.25s cubic-bezier(.2,.8,.2,1); cursor:default;
+  }
+  .tag:hover{background:var(--lime); color:#FFFFFF; transform:scale(1.07) rotate(-2deg);}
+  .soft-tag{border-color:rgba(232,164,0,0.4); color:var(--violet); background:rgba(232,164,0,0.08);}
+  .soft-tag:hover{background:var(--violet); color:#FFFFFF;}
+
+  /* PROJECTS */
+  .project-card{
+    background:linear-gradient(150deg, var(--bg-panel), #F4F0E4);
+    border:1px solid rgba(0,0,0,0.1); border-radius:16px; padding:36px;
+    position:relative; overflow:hidden;
+  }
+  .project-card::before{
+    content:'AgriSage'; position:absolute; right:-10px; top:-30px;
+    font-family:var(--display); font-size:7rem; font-weight:700;
+    color:rgba(255,255,255,0.02); pointer-events:none;
+  }
+  .proj-head{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;}
+  .proj-title{font-size:1.7rem; font-weight:600; color:var(--paper);}
+  .proj-date{font-family:var(--mono); font-size:0.8rem; color:var(--dim); border:1px solid rgba(0,0,0,0.12); padding:6px 12px; border-radius:20px;}
+  .proj-desc{color:#C6C8E8; margin-top:16px; line-height:1.75; max-width:640px;}
+  .proj-tags{display:flex; gap:8px; margin-top:22px; flex-wrap:wrap;}
+  .proj-tags span{font-family:var(--mono); font-size:0.78rem; color:var(--dim); border-left:2px solid var(--coral); padding-left:8px;}
+
+  /* TIMELINE (education/internship) */
+  .timeline{position:relative; padding-left:36px; margin-top:10px;}
+  .timeline::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:linear-gradient(var(--lime), var(--violet), transparent);}
+  .t-item{position:relative; padding-bottom:38px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-dot{position:absolute; left:-36px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--lime);}
+  .t-item.alt .t-dot{border-color:var(--violet);}
+  .t-date{font-family:var(--mono); font-size:0.78rem; color:var(--coral);}
+  .t-role{font-size:1.2rem; font-weight:600; margin-top:6px; color:var(--paper);}
+  .t-org{color:var(--dim); font-size:0.95rem; margin-top:2px;}
+  .t-desc{color:#C6C8E8; margin-top:10px; line-height:1.7; font-size:0.95rem;}
+
+  /* CERTS */
+  .cert-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:18px;}
+  .cert-card{
+    padding:22px; border-radius:12px; background:var(--bg-panel); border:1px solid rgba(0,0,0,0.1);
+    transition:transform 0.25s, border-color 0.25s;
+  }
+  .cert-card:hover{transform:translateY(-6px); border-color:var(--lime);}
+  .cert-card .icon{font-size:1.4rem;}
+  .cert-card p{margin-top:12px; font-size:0.92rem; color:#C6C8E8; line-height:1.6;}
+
+  /* EXTRAS */
+  .extra-row{display:flex; gap:20px; flex-wrap:wrap;}
+  .extra-card{
+    flex:1; min-width:260px; padding:26px; border-radius:12px;
+    background:radial-gradient(circle at 20% 20%, rgba(229,72,77,0.06), transparent 60%), var(--bg-panel);
+    border:1px solid rgba(229,72,77,0.25);
+  }
+  .extra-card h3{font-size:1.1rem; margin-bottom:8px;}
+  .extra-card p{color:var(--dim); font-size:0.92rem; line-height:1.6;}
+
+  /* CONTACT */
+  .contact{
+    text-align:center; padding-bottom:120px;
+  }
+  .contact h2{font-size:clamp(2rem,5vw,3.4rem); margin-bottom:18px;}
+  .contact p{color:var(--dim); max-width:520px; margin:0 auto 36px;}
+  .contact-links{display:flex; gap:20px; justify-content:center; flex-wrap:wrap;}
+  .clink{
+    font-family:var(--mono); color:var(--paper); text-decoration:none; padding:14px 24px;
+    border:1px solid rgba(0,0,0,0.15); border-radius:8px; transition:all 0.25s;
+    display:flex; align-items:center; gap:10px;
+  }
+  .clink:hover{border-color:var(--lime); color:var(--lime); transform:translateY(-3px);}
+
+  footer{
+    text-align:center; padding:30px; font-family:var(--mono); color:var(--dim); font-size:0.8rem;
+    border-top:1px solid rgba(140,124,255,0.1);
+  }
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:800px){
+    .about-grid, .skills-wrap{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    section{padding:90px 6vw 60px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="logo">moule<span>.dharan</span></div>
+  <ul class="navlinks">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#certs">certs</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <h1>Mouledharan R<br><span class="accent">builds with Python</span></h1>
+  <div class="hero-role" id="typewriter"></div>
+  <p class="hero-desc">Aspiring software developer studying AI &amp; Data Science, focused on turning messy data into
+  real-world solutions — from crop recommendation engines to real-time dashboards. Currently based in Pollachi, Tamil Nadu.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#projects">See my work →</a>
+    <a class="btn btn-ghost" href="#contact">Get in touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><b>6.94</b><span>CGPA · B.Tech AI &amp; DS</span></div>
+    <div class="stat"><b>2</b><span>Languages · Python, Java</span></div>
+    <div class="stat"><b>4</b><span>Certifications earned</span></div>
+    <div class="stat"><b>66.27%</b><span>TCS iON NQT · IT</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-tag">01 · about</div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <h2 style="font-size:2rem; margin-bottom:18px;">Objective</h2>
+      <p>Aspiring software developer with a strong interest in Python programming. Looking for an opportunity
+      to contribute to software development projects, enhance my technical expertise, and build innovative
+      solutions that create real-world impact.</p>
+      <p style="margin-top:16px;">Studying <b style="color:var(--lime)">Artificial Intelligence &amp; Data Science</b>
+      at Dr. Mahalingam College of Engineering and Technology, Pollachi (Anna University), with hands-on exposure
+      to data analysis, dashboards, and full-stack web basics.</p>
+    </div>
+    <div class="panel">
+      <h3 style="font-family:var(--mono); color:var(--coral); font-size:0.9rem; text-transform:uppercase; margin-bottom:6px;">Area of Interest</h3>
+      <ul class="interest-list">
+        <li><b>Python Programming</b></li>
+        <li><b>Web Development</b></li>
+        <li><b>UI Designing</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-tag">02 · skills</div>
+  <div class="skills-wrap reveal">
+    <div>
+      <div class="skill-cat">
+        <h3>Programming Languages</h3>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Tools &amp; Technologies</h3>
+        <div class="tag-row">
+          <span class="tag">Figma</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Database Management</h3>
+        <div class="tag-row">
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-cat">
+        <h3 style="color:var(--violet);">Soft Skills</h3>
+        <div class="tag-row">
+          <span class="tag soft-tag">Adaptability</span>
+          <span class="tag soft-tag">Analytical Thinking</span>
+          <span class="tag soft-tag">Root Cause Analysis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-tag">03 · project</div>
+  <div class="project-card reveal">
+    <div class="proj-head">
+      <div>
+        <div class="proj-title">AgriSage</div>
+        <div class="proj-desc">Dual-model crop recommendation and price prediction system, combining
+        Random Forest and Linear Regression to help farmers make better planting and pricing decisions.</div>
+      </div>
+      <div class="proj-date">02 Aug 2025 – 16 Nov 2025</div>
+    </div>
+    <div class="proj-tags">
+      <span>Random Forest</span>
+      <span>Linear Regression</span>
+      <span>Python</span>
+      <span>Crop Recommendation</span>
+      <span>Price Prediction</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-tag">04 · experience &amp; education</div>
+  <div class="timeline reveal">
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-date">11 Jun 2025 – 26 Jun 2025</div>
+      <div class="t-role">Data Analysis Intern</div>
+      <div class="t-org">Techvolt Software Pvt. Ltd, Coimbatore</div>
+      <div class="t-desc">Worked on exploratory data analysis across different datasets, gaining hands-on
+      knowledge in data preprocessing, EDA, and business analytics.</div>
+    </div>
+    <div class="t-item alt">
+      <div class="t-dot"></div>
+      <div class="t-date">2022 – 2026 (ongoing)</div>
+      <div class="t-role">B.Tech, Artificial Intelligence &amp; Data Science</div>
+      <div class="t-org">Dr. Mahalingam College of Engineering and Technology, Pollachi · Anna University · CGPA 6.94</div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-date">2022 – 2023</div>
+      <div class="t-role">HSC — 81.33%</div>
+      <div class="t-org">Ponnu Matriculation Higher Secondary School, Dharapuram</div>
+    </div>
+    <div class="t-item alt">
+      <div class="t-dot"></div>
+      <div class="t-date">2020 – 2021</div>
+      <div class="t-role">SSLC — Pass</div>
+      <div class="t-org">Ponnu Matriculation Higher Secondary School, Dharapuram</div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="section-tag">05 · certifications</div>
+  <div class="cert-grid reveal">
+    <div class="cert-card"><div class="icon">📊</div><p>Certified in Power BI — workshop on building real-time dashboards.</p></div>
+    <div class="cert-card"><div class="icon">🔎</div><p>Completed training in EDA and Data Visualization from Scaler.</p></div>
+    <div class="cert-card"><div class="icon">💻</div><p>Full Stack workshop on building a real-time web application.</p></div>
+    <div class="cert-card"><div class="icon">🧪</div><p>TCS iON National Qualifier Test (NQT) — IT, scored 66.27%.</p></div>
+  </div>
+</section>
+
+<section id="extras">
+  <div class="section-tag">06 · beyond the screen</div>
+  <div class="extra-row reveal">
+    <div class="extra-card">
+      <h3 style="color:var(--coral);">🌱 NSS Volunteer</h3>
+      <p>Actively contributed to community service and social awareness initiatives as an NSS volunteer.</p>
+    </div>
+    <div class="extra-card">
+      <h3 style="color:var(--coral);">🏑 College Hockey</h3>
+      <p>Played for the college hockey team at MCET, Pollachi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-tag" style="justify-content:center;">07 · contact</div>
+  <h2>Let's build something.</h2>
+  <p>Open to software development opportunities, internships, and collaborations around Python and data.</p>
+  <div class="contact-links">
+    <a class="clink" href="mailto:rmouledharan@gmail.com">✉ rmouledharan@gmail.com</a>
+    <a class="clink" href="tel:+916381602592">☎ +91 6381602592</a>
+    <a class="clink" href="https://www.linkedin.com/in/r-moule-dharan-254538287" target="_blank" rel="noopener">in LinkedIn</a>
+    <a class="clink" href="https://github.com/MouleDharan" target="_blank" rel="noopener">⌥ GitHub</a>
+  </div>
+</section>
+
+<footer>Designed &amp; built by Mouledharan R</footer>
+
+<script>
+  // Typewriter
+  const roles = ["Software Developer", "Python Enthusiast", "AI & Data Science Student", "Problem Solver"];
+  const tw = document.getElementById('typewriter');
+  let ri=0, ci=0, deleting=false;
+  function tick(){
+    const word = roles[ri];
+    if(!deleting){
+      ci++;
+      tw.textContent = word.slice(0,ci);
+      if(ci===word.length){ deleting=true; setTimeout(tick, 1400); return; }
+    } else {
+      ci--;
+      tw.textContent = word.slice(0,ci);
+      if(ci===0){ deleting=false; ri=(ri+1)%roles.length; }
+    }
+    setTimeout(tick, deleting?45:85);
+  }
+  tick();
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
